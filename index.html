@@ -307,6 +307,7 @@
 
   <!-- ไฟล์เสียง (วางไว้ในโฟลเดอร์เดียวกับไฟล์ html นี้) -->
   <audio id="flowey-laugh" src="00002a5b.mp3" preload="auto"></audio>
+  <audio id="bgm-yes" src="but_nobody_came.mp3" preload="auto"></audio>
   <audio id="bgm-nobody" src="in_my_way.mp3" preload="auto"></audio>
 
   <script>
@@ -325,6 +326,7 @@
     const theEndText = document.getElementById('the-end-text');
 
     const floweyLaugh = document.getElementById('flowey-laugh');
+    const bgmYes = document.getElementById('bgm-yes');
     const bgmNobody = document.getElementById('bgm-nobody');
 
     let currentSlide = 0;
@@ -380,6 +382,13 @@
       creepyText.style.display = 'block';
       creepyText.textContent = '';
       creepyText.classList.add('shake');
+
+      try {
+        bgmYes.currentTime = 0;
+        await bgmYes.play();
+      } catch (err) {
+        console.warn('Audio playback blocked or failed:', err);
+      }
 
       const phrase = 'BUT NOBODY CAME';
       await sleep(600);
